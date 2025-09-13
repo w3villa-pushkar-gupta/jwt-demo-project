@@ -1,0 +1,54 @@
+﻿=== JWT Demo — started at 2025-09-13 16:30:36Z ===
+
+Generated JWT:
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTQyIiwibmFtZSI6IkFsaWNlIEV4YW1wbGUiLCJyb2xlIjoiYWRtaW4iLCJuYmYiOjE3NTc3NjEyMzYsImV4cCI6MTc1Nzc2NDgzNiwiaWF0IjoxNzU3NzYxMjM2fQ.IT5TpK4smQDBKnDyIsq-KOuF4Tgp3uy4Ax61IJa8c20
+
+Decoded (no verify) header & payload:
+Header:
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+Payload:
+{
+  "sub": "user-42",
+  "name": "Alice Example",
+  "role": "admin",
+  "nbf": 1757761236,
+  "exp": 1757764836,
+  "iat": 1757761236
+}
+
+Verifying signature and checking role...
+Signature valid. role = 
+Access denied — insufficient privileges
+
+Tampering token payload (role -> 'user') without re-signing...
+Tampered token (unsigned):
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTQyIiwibmFtZSI6IkFsaWNlIEV4YW1wbGUiLCJyb2xlIjoidXNlciIsIm5iZiI6MTc1Nzc2MTIzNiwiZXhwIjoxNzU3NzY0ODM2LCJpYXQiOjE3NTc3NjEyMzZ9.IT5TpK4smQDBKnDyIsq-KOuF4Tgp3uy4Ax61IJa8c20
+
+Tampered token validation failed (expected): IDX10517: Signature validation failed. The token's kid is missing. Keys tried: 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey, KeyId: '', InternalId: 'BNqurclxV0-DOkGmE_cuXq8TK-6aFco0CWBxj63Ozlk'.'.
+Number of keys in TokenValidationParameters: '1'. 
+Number of keys in Configuration: '0'.
+Exceptions caught:
+ '[PII of type 'System.String' is hidden. For more details, see https://aka.ms/IdentityModel/PII.]'.
+token: '[PII of type 'System.IdentityModel.Tokens.Jwt.JwtSecurityToken' is hidden. For more details, see https://aka.ms/IdentityModel/PII.]'. See https://aka.ms/IDX10503 for details.
+
+Attacker re-signs modified token with a different key (simulating compromise or attacker key)...
+Attacker token (signed with attacker's key):
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTQyIiwibmFtZSI6IkFsaWNlIEV4YW1wbGUiLCJyb2xlIjoiYWRtaW4iLCJuYmYiOjE3NTc3NjEyMzYsImV4cCI6MTc1Nzc2NDgzNiwiaWF0IjoxNzU3NzYxMjM2fQ.QwDvEMAarRhoy2neK9lOPN454SqTonDhbvl4itjonOY
+
+Attacker token validation against original key failed (expected): IDX10517: Signature validation failed. The token's kid is missing. Keys tried: 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey, KeyId: '', InternalId: 'BNqurclxV0-DOkGmE_cuXq8TK-6aFco0CWBxj63Ozlk'.'.
+Number of keys in TokenValidationParameters: '1'. 
+Number of keys in Configuration: '0'.
+Exceptions caught:
+ '[PII of type 'System.String' is hidden. For more details, see https://aka.ms/IdentityModel/PII.]'.
+token: '[PII of type 'System.IdentityModel.Tokens.Jwt.JwtSecurityToken' is hidden. For more details, see https://aka.ms/IdentityModel/PII.]'. See https://aka.ms/IDX10503 for details.
+
+Attacker token validated with attacker's key (as expected if server used attacker key).
+
+Demo complete.
+
+=== JWT Demo finished at 2025-09-13 16:30:36Z ===
+
+Output saved to: C:\Users\W3villa\Desktop\jwt_demo_output.txt
